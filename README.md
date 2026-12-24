@@ -121,11 +121,11 @@ As a library:
 ```python
 from cachesim import Cache, ThreadSafeCache
 
-cache = ThreadSafeCache(10_000, policy="s3fifo", ttl=300)   # entries, seconds
+cache = ThreadSafeCache(10_000, policy="s3fifo", ttl=300)  # entries, seconds
 cache.put("user:42", profile)
-profile = cache.get("user:42")                              # None on a miss
-profile = cache.get_or_load("user:42", lambda: db.load(42)) # load once on a miss
-print(cache.stats())   # hits, misses, hit_ratio, evictions, expirations, size
+profile = cache.get("user:42")  # None on a miss
+profile = cache.get_or_load("user:42", lambda: db.load(42))  # load once on a miss
+print(cache.stats())  # hits, misses, hit_ratio, evictions, expirations, size
 ```
 
 ## Real example: the OLTP trace from the ARC paper (24 Dec 2026)
@@ -590,7 +590,8 @@ python -m venv .venv && .venv/bin/pip install -e ".[dev]"
 .venv/bin/pytest -q
 ```
 
-335 tests, under a minute, no network. They cover every
+335 tests, no network; 16 seconds when the machine was quiet, over a minute
+when it was busy. They cover every
 policy by hand-worked examples, the differential check on generated traces
 and on slices of three real traces, deliberate bugs that the checker must
 catch, every trace format with CRLF line endings, a BOM, emoji keys, lines
