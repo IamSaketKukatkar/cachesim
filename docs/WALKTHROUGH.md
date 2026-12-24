@@ -324,6 +324,6 @@ service?**
 Three things. Size-aware eviction: capacity here is a count of objects, while
 a real cache has a byte budget. Concurrency: per-shard locks, or lock-free
 hits for the FIFO-family policies. And speed: this is pure Python at roughly
-1 to 4 million requests per second per policy; libCacheSim, in C, reports
+0.4 to 5 million requests per second per policy; libCacheSim, in C, reports
 about 20 million. The Python version is for understanding and for checking
 correctness, not for replaying billion-request traces.

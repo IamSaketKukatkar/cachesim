@@ -10,95 +10,95 @@
     {
       "policy": "fifo",
       "miss_ratio": 0.714701,
-      "seconds": 0.6559,
-      "requests_per_second": 1393695,
-      "cpu_seconds": 0.2973,
-      "requests_per_cpu_second": 3075041
+      "seconds": 0.1764,
+      "requests_per_second": 5182697,
+      "cpu_seconds": 0.1764,
+      "requests_per_cpu_second": 5182639
     },
     {
       "policy": "lru",
       "miss_ratio": 0.671691,
-      "seconds": 0.6596,
-      "requests_per_second": 1385897,
-      "cpu_seconds": 0.3031,
-      "requests_per_cpu_second": 3016244
+      "seconds": 0.1764,
+      "requests_per_second": 5181429,
+      "cpu_seconds": 0.1764,
+      "requests_per_cpu_second": 5181405
     },
     {
       "policy": "clock",
       "miss_ratio": 0.667261,
-      "seconds": 0.754,
-      "requests_per_second": 1212355,
-      "cpu_seconds": 0.3466,
-      "requests_per_cpu_second": 2637388
+      "seconds": 0.2027,
+      "requests_per_second": 4508772,
+      "cpu_seconds": 0.2027,
+      "requests_per_cpu_second": 4509241
     },
     {
       "policy": "lfu",
       "miss_ratio": 0.861665,
-      "seconds": 1.5546,
-      "requests_per_second": 588028,
-      "cpu_seconds": 0.6824,
-      "requests_per_cpu_second": 1339577
+      "seconds": 0.4012,
+      "requests_per_second": 2278499,
+      "cpu_seconds": 0.4012,
+      "requests_per_cpu_second": 2278675
     },
     {
       "policy": "2q",
       "miss_ratio": 0.594744,
-      "seconds": 1.1133,
-      "requests_per_second": 821147,
-      "cpu_seconds": 0.5474,
-      "requests_per_cpu_second": 1669988
+      "seconds": 0.315,
+      "requests_per_second": 2902150,
+      "cpu_seconds": 0.315,
+      "requests_per_cpu_second": 2902140
     },
     {
       "policy": "arc",
       "miss_ratio": 0.610549,
-      "seconds": 1.4778,
-      "requests_per_second": 618571,
-      "cpu_seconds": 0.7289,
-      "requests_per_cpu_second": 1254228
+      "seconds": 0.4139,
+      "requests_per_second": 2208474,
+      "cpu_seconds": 0.4139,
+      "requests_per_cpu_second": 2208464
     },
     {
       "policy": "lirs",
       "miss_ratio": 0.651839,
-      "seconds": 2.2482,
-      "requests_per_second": 406604,
-      "cpu_seconds": 1.0575,
-      "requests_per_cpu_second": 864431
+      "seconds": 0.6052,
+      "requests_per_second": 1510493,
+      "cpu_seconds": 0.604,
+      "requests_per_cpu_second": 1513448
     },
     {
       "policy": "sieve",
       "miss_ratio": 0.674421,
-      "seconds": 0.9247,
-      "requests_per_second": 988612,
-      "cpu_seconds": 0.4044,
-      "requests_per_cpu_second": 2260436
+      "seconds": 0.2331,
+      "requests_per_second": 3922299,
+      "cpu_seconds": 0.233,
+      "requests_per_cpu_second": 3923302
     },
     {
       "policy": "s3fifo",
       "miss_ratio": 0.591604,
-      "seconds": 1.7938,
-      "requests_per_second": 509617,
-      "cpu_seconds": 0.6492,
-      "requests_per_cpu_second": 1408173
+      "seconds": 0.3688,
+      "requests_per_second": 2478586,
+      "cpu_seconds": 0.3681,
+      "requests_per_cpu_second": 2483550
     },
     {
       "policy": "wtinylfu",
       "miss_ratio": 0.653262,
-      "seconds": 9.1718,
-      "requests_per_second": 99669,
-      "cpu_seconds": 3.3949,
-      "requests_per_cpu_second": 269268
+      "seconds": 2.0579,
+      "requests_per_second": 444204,
+      "cpu_seconds": 2.0578,
+      "requests_per_cpu_second": 444244
     },
     {
       "policy": "opt",
       "miss_ratio": 0.463878,
-      "seconds": 2.8929,
-      "requests_per_second": 315999,
-      "cpu_seconds": 0.9094,
-      "requests_per_cpu_second": 1005180
+      "seconds": 0.5084,
+      "requests_per_second": 1798065,
+      "cpu_seconds": 0.5084,
+      "requests_per_cpu_second": 1798061
     }
   ],
-  "load_average_1min": 35.3,
+  "load_average_1min": 1.5,
   "cpu_count": 10,
-  "mattson_requests_per_second": 62915,
-  "mattson_requests_per_cpu_second": 193743,
-  "parse_requests_per_second": 564050
+  "mattson_requests_per_second": 340657,
+  "mattson_requests_per_cpu_second": 340678,
+  "parse_requests_per_second": 2100055
 }

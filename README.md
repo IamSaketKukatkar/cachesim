@@ -28,10 +28,9 @@ Python with **no runtime dependencies**.
    the 63 LRU, ARC and MIN numbers I checked match to within 0.02
    percentage points** (largest gap: 0.02). The paper's LFU column and
    one LIRS cell do *not* match, and that is reported below as well.
-3. **Speed.** Pure Python, one thread, Apple M5: from 0.3 million (W-TinyLFU) to
-   3.1 million (FIFO) requests simulated per CPU-second on the OLTP trace. The
-   machine was busy with other jobs during the run, so wall-clock speed was
-   a third to a half of that; both are in the table below.
+3. **Speed.** Pure Python, one thread, Apple M5: from 0.44 million (W-TinyLFU)
+   to 5.2 million (FIFO) requests simulated per second on the OLTP trace,
+   measured on an otherwise idle machine (table below).
 
 ## Why this exists
 
@@ -142,26 +141,26 @@ cachesim run traces/OLTP.lis --sizes 1000,2000,5000,10000,15000
 
 Real output (the byte miss ratio table is cut: every block in this trace is
 512 bytes, so it shows the same percentages; the req/s column is wall-clock
-on a machine that was busy with other jobs, see Performance below):
+on an otherwise idle machine, see Performance below):
 
 ```
 trace: traces/OLTP.lis  (arc)
 requests: 914,145  distinct keys: 186,880  bytes requested: 468,042,240
 
 miss ratio (lower is better; * = best policy that does not know the future)
-policy        c=1,000  c=2,000  c=5,000  c=10,000  c=15,000    req/s
-------------  -------  -------  -------  --------  --------  -------
-FIFO          71.47%   62.56%   50.32%    42.71%    38.58%   682,444
-LRU           67.17%   57.53%   46.35%    39.30%    35.37%   595,679
-CLOCK         66.73%   56.97%   46.17%    39.02%    35.23%   530,721
-LFU           86.17%   81.85%   72.00%    65.92%    58.64%   266,341
-2Q            59.47%   53.49%   44.27%    37.42%    34.28%   368,739
-ARC           61.05%   53.92%   44.75%    38.13%    34.60%   287,264
-LIRS          65.18%   57.49%   47.20%    39.65%    36.01%   205,584
-SIEVE         67.44%   58.81%   48.11%    39.53%    34.90%   499,631
-S3-FIFO       59.16%*  52.99%*  44.12%*   37.36%*   33.96%*  325,860
-W-TinyLFU     65.33%   58.96%   47.85%    40.50%    37.38%    73,547
-OPT (Belady)  46.39%   39.60%   31.73%    26.98%    24.86%   170,309
+policy        c=1,000  c=2,000  c=5,000  c=10,000  c=15,000      req/s
+------------  -------  -------  -------  --------  --------  ---------
+FIFO          71.47%   62.56%   50.32%    42.71%    38.58%   5,182,170
+LRU           67.17%   57.53%   46.35%    39.30%    35.37%   4,789,901
+CLOCK         66.73%   56.97%   46.17%    39.02%    35.23%   4,248,512
+LFU           86.17%   81.85%   72.00%    65.92%    58.64%   2,011,474
+2Q            59.47%   53.49%   44.27%    37.42%    34.28%   2,846,220
+ARC           61.05%   53.92%   44.75%    38.13%    34.60%   2,175,632
+LIRS          65.18%   57.49%   47.20%    39.65%    36.01%   1,555,221
+SIEVE         67.44%   58.81%   48.11%    39.53%    34.90%   3,831,895
+S3-FIFO       59.16%*  52.99%*  44.12%*   37.36%*   33.96%*  2,437,612
+W-TinyLFU     65.33%   58.96%   47.85%    40.50%    37.38%     479,382
+OPT (Belady)  46.39%   39.60%   31.73%    26.98%    24.86%   1,346,452
 
 c = cache size in objects. req/s = requests simulated per second on this machine.
 ```
@@ -376,28 +375,29 @@ What this shows:
 parsing. OLTP trace, 914,145 requests, cache of 1,000 objects, Python
 3.12.16, Apple M5 (10 cores), macOS 26.6, one thread, 24 Dec 2026.
 
-An honest note about the conditions: the machine was running other heavy
-jobs at the same time (1-minute load average 35.3 on 10 cores) and was in
-Low Power Mode. So the table has two columns. *Per CPU-second* divides by
-the CPU time the benchmark process actually received; *wall-clock* divides
-by elapsed time, which includes waiting for a core. On an idle machine the
-two would be about equal.
+The conditions: measured on 2026-12-24 with nothing else running (1-minute
+load average 0.9 when the run started and 1.5 when it ended, on 10 cores).
+The laptop was on battery and in Low Power Mode, so plugged in it may be
+faster. The table has two columns. *Per CPU-second* divides by the CPU time
+the benchmark process actually received; *wall-clock* divides by elapsed
+time, which includes waiting for a core. On this idle machine the two are
+equal to within 0.3%.
 
-| Policy | Requests per CPU-second | Requests per second (wall-clock, busy machine) | Miss ratio |
+| Policy | Requests per CPU-second | Requests per second (wall-clock) | Miss ratio |
 |---|---:|---:|---:|
-| FIFO | 3,075,041 | 1,393,695 | 71.47% |
-| LRU | 3,016,244 | 1,385,897 | 67.17% |
-| CLOCK | 2,637,388 | 1,212,355 | 66.73% |
-| LFU | 1,339,577 | 588,028 | 86.17% |
-| 2Q | 1,669,988 | 821,147 | 59.47% |
-| ARC | 1,254,228 | 618,571 | 61.05% |
-| LIRS | 864,431 | 406,604 | 65.18% |
-| SIEVE | 2,260,436 | 988,612 | 67.44% |
-| S3-FIFO | 1,408,173 | 509,617 | 59.16% |
-| W-TinyLFU | 269,268 | 99,669 | 65.33% |
-| OPT (Belady) | 1,005,180 | 315,999 | 46.39% |
-| Mattson pass (every LRU size at once) | 193,743 | 62,915 | |
-| Parsing the `.lis` file into keys | | 564,050 | |
+| FIFO | 5,182,639 | 5,182,697 | 71.47% |
+| LRU | 5,181,405 | 5,181,429 | 67.17% |
+| CLOCK | 4,509,241 | 4,508,772 | 66.73% |
+| LFU | 2,278,675 | 2,278,499 | 86.17% |
+| 2Q | 2,902,140 | 2,902,150 | 59.47% |
+| ARC | 2,208,464 | 2,208,474 | 61.05% |
+| LIRS | 1,513,448 | 1,510,493 | 65.18% |
+| SIEVE | 3,923,302 | 3,922,299 | 67.44% |
+| S3-FIFO | 2,483,550 | 2,478,586 | 59.16% |
+| W-TinyLFU | 444,244 | 444,204 | 65.33% |
+| OPT (Belady) | 1,798,061 | 1,798,065 | 46.39% |
+| Mattson pass (every LRU size at once) | 340,678 | 340,657 | |
+| Parsing the `.lis` file into keys | | 2,100,055 | |
 
 - A hit in FIFO or LRU is one dict operation, which is why they are fastest.
   W-TinyLFU is slowest because every request updates a Count-Min sketch: six
@@ -406,14 +406,9 @@ two would be about equal.
   does three walks of a Fenwick tree. It pays off only when you want many
   cache sizes (roughly 15 or more at these speeds) or the whole curve.
 - For scale: libCacheSim, written in C, says in its README that it replays
-  more than 20 million requests per second. This project is roughly 7 to 75
+  more than 20 million requests per second. This project is roughly 4 to 45
   times slower. It is for learning and checking, not for billion-request
   traces.
-- Earlier the same day, before the other jobs started, `cachesim run` on the
-  same trace printed 4.4 million req/s for LRU, 2.0 million for ARC and
-  0.43 million for W-TinyLFU (wall-clock). I did not save that output, so
-  treat the table as the record and this line as a hint of what an idle
-  machine does.
 
 Raw numbers: [`docs/results/bench_oltp.json`](docs/results/bench_oltp.json).
 
@@ -425,7 +420,7 @@ that is what the tool is for.
 
 | Your situation | Pick | Why, from the numbers above |
 |---|---|---|
-| Web or key-value cache, want something simple | **SIEVE** | Beat LRU at every size on the Twitter trace; a hit only sets a bit, so it is also the cheapest of the good policies (2.3 million requests per CPU-second here against 1.3 million for ARC). |
+| Web or key-value cache, want something simple | **SIEVE** | Beat LRU at every size on the Twitter trace; a hit only sets a bit, so it is also the cheapest of the good policies (3.9 million requests per second here against 2.2 million for ARC). |
 | Key-value cache, want the lowest miss ratio | **S3-FIFO** (or 2Q) | Best or near-best real policy on Twitter at 1% and 10%, and also best or near-best on OLTP. |
 | Disk blocks or database pages, with scans | **ARC**, 2Q or S3-FIFO | On the ARC traces ARC beats LRU by a wide margin at small sizes (P8 at 4,096 pages: 5.28% hits against 0.73%). SIEVE fell slightly behind LRU on OLTP. |
 | You do not know the workload | **ARC or S3-FIFO** | Neither was ever far from the best in any column here, and neither needs tuning. |
@@ -525,10 +520,10 @@ Errors are one plain line on stderr, for example
   scalability claims of the SIEVE and S3-FIFO papers (no lock on a hit) are
   not measured, and `ThreadSafeCache` uses one global lock, so it cannot show
   that advantage.
-- **Python speed.** 0.3 to 3 million requests per CPU-second. libCacheSim is
-  roughly 7 to 75 times faster. Replaying the 43-million-request DS1 trace through
-  one ARC cache plus the Mattson pass took about 9 minutes (on the busy
-  machine).
+- **Python speed.** 0.4 to 5.2 million requests per second. libCacheSim is
+  roughly 4 to 45 times faster. Replaying the 43-million-request DS1 trace through
+  one ARC cache plus the Mattson pass took about 9 minutes; that run was
+  made while the machine was busy with other jobs and was not repeated.
 - **Mattson's pass is exact, not sampled.** Tools for very large traces use
   sampling (SHARDS, or libCacheSim's `mrcProfiler`) to get an approximate
   curve much faster. Not implemented.
@@ -592,8 +587,7 @@ python -m venv .venv && .venv/bin/pip install -e ".[dev]"
 .venv/bin/pytest -q
 ```
 
-335 tests, no network; 16 seconds when the machine was quiet, over a minute
-when it was busy. They cover every
+335 tests, no network; about 10 seconds on an idle machine. They cover every
 policy by hand-worked examples, the differential check on generated traces
 and on slices of three real traces, deliberate bugs that the checker must
 catch, every trace format with CRLF line endings, a BOM, emoji keys, lines
