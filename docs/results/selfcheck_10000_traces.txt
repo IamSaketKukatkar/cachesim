@@ -1,0 +1,5 @@
+traces checked: 10,000 (uniform 1429, zipf 1429, loop 1429, scan 1429, phase 1428, pairs 1428, bounce 1428)
+requests replayed per policy: 2,105,674
+fast-vs-reference replays compared: 110,000 (11 policies per trace)
+exhaustive-search checks of OPT: 2,000
+OK: no differences in 146.8 s (seed 2026)

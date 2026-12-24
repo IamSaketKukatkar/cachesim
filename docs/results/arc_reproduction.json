@@ -1,0 +1,638 @@
+{
+  "date": "2026-12-24",
+  "python": "3.12.16",
+  "machine": "Darwin arm64",
+  "paper": "Megiddo and Modha, ARC, FAST 2003, Tables IV, V and VIII",
+  "results": [
+    {
+      "trace": "OLTP",
+      "paper_table": "IV",
+      "requests": 914145,
+      "paper_requests": 914145,
+      "unique_keys": 186880,
+      "paper_unique_keys": 186880,
+      "malformed_lines": 0,
+      "seconds": 14.4,
+      "rows": [
+        {
+          "cache_size": 1000,
+          "policy": "lru",
+          "paper_hit_pct": 32.83,
+          "measured_hit_pct": 32.8309,
+          "difference": 0.0009
+        },
+        {
+          "cache_size": 1000,
+          "policy": "arc",
+          "paper_hit_pct": 38.93,
+          "measured_hit_pct": 38.9451,
+          "difference": 0.0151
+        },
+        {
+          "cache_size": 1000,
+          "policy": "lfu",
+          "paper_hit_pct": 27.98,
+          "measured_hit_pct": 13.8335,
+          "difference": -14.1465
+        },
+        {
+          "cache_size": 1000,
+          "policy": "lirs",
+          "paper_hit_pct": 34.8,
+          "measured_hit_pct": 34.8032,
+          "difference": 0.0032
+        },
+        {
+          "cache_size": 1000,
+          "policy": "2q",
+          "paper_hit_pct": 40.48,
+          "measured_hit_pct": 40.5256,
+          "difference": 0.0456
+        },
+        {
+          "cache_size": 1000,
+          "policy": "opt",
+          "paper_hit_pct": 53.61,
+          "measured_hit_pct": 53.6122,
+          "difference": 0.0022
+        },
+        {
+          "cache_size": 2000,
+          "policy": "lru",
+          "paper_hit_pct": 42.47,
+          "measured_hit_pct": 42.4697,
+          "difference": -0.0003
+        },
+        {
+          "cache_size": 2000,
+          "policy": "arc",
+          "paper_hit_pct": 46.08,
+          "measured_hit_pct": 46.0758,
+          "difference": -0.0042
+        },
+        {
+          "cache_size": 2000,
+          "policy": "lfu",
+          "paper_hit_pct": 35.21,
+          "measured_hit_pct": 18.1525,
+          "difference": -17.0575
+        },
+        {
+          "cache_size": 2000,
+          "policy": "lirs",
+          "paper_hit_pct": 42.51,
+          "measured_hit_pct": 42.5087,
+          "difference": -0.0013
+        },
+        {
+          "cache_size": 2000,
+          "policy": "2q",
+          "paper_hit_pct": 46.53,
+          "measured_hit_pct": 46.5103,
+          "difference": -0.0197
+        },
+        {
+          "cache_size": 2000,
+          "policy": "opt",
+          "paper_hit_pct": 60.4,
+          "measured_hit_pct": 60.4006,
+          "difference": 0.0006
+        },
+        {
+          "cache_size": 5000,
+          "policy": "lru",
+          "paper_hit_pct": 53.65,
+          "measured_hit_pct": 53.6505,
+          "difference": 0.0005
+        },
+        {
+          "cache_size": 5000,
+          "policy": "arc",
+          "paper_hit_pct": 55.25,
+          "measured_hit_pct": 55.2516,
+          "difference": 0.0016
+        },
+        {
+          "cache_size": 5000,
+          "policy": "lfu",
+          "paper_hit_pct": 44.76,
+          "measured_hit_pct": 27.9962,
+          "difference": -16.7638
+        },
+        {
+          "cache_size": 5000,
+          "policy": "lirs",
+          "paper_hit_pct": 47.14,
+          "measured_hit_pct": 52.8015,
+          "difference": 5.6615
+        },
+        {
+          "cache_size": 5000,
+          "policy": "2q",
+          "paper_hit_pct": 55.7,
+          "measured_hit_pct": 55.7284,
+          "difference": 0.0284
+        },
+        {
+          "cache_size": 5000,
+          "policy": "opt",
+          "paper_hit_pct": 68.27,
+          "measured_hit_pct": 68.2688,
+          "difference": -0.0012
+        },
+        {
+          "cache_size": 10000,
+          "policy": "lru",
+          "paper_hit_pct": 60.7,
+          "measured_hit_pct": 60.7022,
+          "difference": 0.0022
+        },
+        {
+          "cache_size": 10000,
+          "policy": "arc",
+          "paper_hit_pct": 61.87,
+          "measured_hit_pct": 61.873,
+          "difference": 0.003
+        },
+        {
+          "cache_size": 10000,
+          "policy": "lfu",
+          "paper_hit_pct": 52.15,
+          "measured_hit_pct": 34.0843,
+          "difference": -18.0657
+        },
+        {
+          "cache_size": 10000,
+          "policy": "lirs",
+          "paper_hit_pct": 60.35,
+          "measured_hit_pct": 60.3513,
+          "difference": 0.0013
+        },
+        {
+          "cache_size": 10000,
+          "policy": "2q",
+          "paper_hit_pct": 62.58,
+          "measured_hit_pct": 62.5847,
+          "difference": 0.0047
+        },
+        {
+          "cache_size": 10000,
+          "policy": "opt",
+          "paper_hit_pct": 73.02,
+          "measured_hit_pct": 73.018,
+          "difference": -0.002
+        },
+        {
+          "cache_size": 15000,
+          "policy": "lru",
+          "paper_hit_pct": 64.63,
+          "measured_hit_pct": 64.6343,
+          "difference": 0.0043
+        },
+        {
+          "cache_size": 15000,
+          "policy": "arc",
+          "paper_hit_pct": 65.4,
+          "measured_hit_pct": 65.4007,
+          "difference": 0.0007
+        },
+        {
+          "cache_size": 15000,
+          "policy": "lfu",
+          "paper_hit_pct": 56.22,
+          "measured_hit_pct": 41.3585,
+          "difference": -14.8615
+        },
+        {
+          "cache_size": 15000,
+          "policy": "lirs",
+          "paper_hit_pct": 63.99,
+          "measured_hit_pct": 63.99,
+          "difference": -0.0
+        },
+        {
+          "cache_size": 15000,
+          "policy": "2q",
+          "paper_hit_pct": 65.82,
+          "measured_hit_pct": 65.7197,
+          "difference": -0.1003
+        },
+        {
+          "cache_size": 15000,
+          "policy": "opt",
+          "paper_hit_pct": 75.13,
+          "measured_hit_pct": 75.138,
+          "difference": 0.008
+        }
+      ]
+    },
+    {
+      "trace": "P8",
+      "paper_table": "V",
+      "requests": 42243785,
+      "paper_requests": 42243785,
+      "unique_keys": 977545,
+      "paper_unique_keys": 977545,
+      "malformed_lines": 0,
+      "seconds": 739.3,
+      "rows": [
+        {
+          "cache_size": 1024,
+          "policy": "lru",
+          "paper_hit_pct": 0.35,
+          "measured_hit_pct": 0.3523,
+          "difference": 0.0023
+        },
+        {
+          "cache_size": 1024,
+          "policy": "arc",
+          "paper_hit_pct": 1.22,
+          "measured_hit_pct": 1.2231,
+          "difference": 0.0031
+        },
+        {
+          "cache_size": 2048,
+          "policy": "lru",
+          "paper_hit_pct": 0.45,
+          "measured_hit_pct": 0.4516,
+          "difference": 0.0016
+        },
+        {
+          "cache_size": 2048,
+          "policy": "arc",
+          "paper_hit_pct": 2.43,
+          "measured_hit_pct": 2.4414,
+          "difference": 0.0114
+        },
+        {
+          "cache_size": 4096,
+          "policy": "lru",
+          "paper_hit_pct": 0.73,
+          "measured_hit_pct": 0.731,
+          "difference": 0.001
+        },
+        {
+          "cache_size": 4096,
+          "policy": "arc",
+          "paper_hit_pct": 5.28,
+          "measured_hit_pct": 5.2847,
+          "difference": 0.0047
+        },
+        {
+          "cache_size": 8192,
+          "policy": "lru",
+          "paper_hit_pct": 2.3,
+          "measured_hit_pct": 2.2967,
+          "difference": -0.0033
+        },
+        {
+          "cache_size": 8192,
+          "policy": "arc",
+          "paper_hit_pct": 9.19,
+          "measured_hit_pct": 9.1963,
+          "difference": 0.0063
+        },
+        {
+          "cache_size": 16384,
+          "policy": "lru",
+          "paper_hit_pct": 7.37,
+          "measured_hit_pct": 7.3712,
+          "difference": 0.0012
+        },
+        {
+          "cache_size": 16384,
+          "policy": "arc",
+          "paper_hit_pct": 16.48,
+          "measured_hit_pct": 16.4772,
+          "difference": -0.0028
+        },
+        {
+          "cache_size": 32768,
+          "policy": "lru",
+          "paper_hit_pct": 17.18,
+          "measured_hit_pct": 17.1759,
+          "difference": -0.0041
+        },
+        {
+          "cache_size": 32768,
+          "policy": "arc",
+          "paper_hit_pct": 27.51,
+          "measured_hit_pct": 27.5129,
+          "difference": 0.0029
+        },
+        {
+          "cache_size": 65536,
+          "policy": "lru",
+          "paper_hit_pct": 36.1,
+          "measured_hit_pct": 36.0998,
+          "difference": -0.0002
+        },
+        {
+          "cache_size": 65536,
+          "policy": "arc",
+          "paper_hit_pct": 43.42,
+          "measured_hit_pct": 43.4213,
+          "difference": 0.0013
+        },
+        {
+          "cache_size": 131072,
+          "policy": "lru",
+          "paper_hit_pct": 62.1,
+          "measured_hit_pct": 62.1039,
+          "difference": 0.0039
+        },
+        {
+          "cache_size": 131072,
+          "policy": "arc",
+          "paper_hit_pct": 66.35,
+          "measured_hit_pct": 66.3532,
+          "difference": 0.0032
+        },
+        {
+          "cache_size": 262144,
+          "policy": "lru",
+          "paper_hit_pct": 89.26,
+          "measured_hit_pct": 89.2595,
+          "difference": -0.0005
+        },
+        {
+          "cache_size": 262144,
+          "policy": "arc",
+          "paper_hit_pct": 89.28,
+          "measured_hit_pct": 89.2776,
+          "difference": -0.0024
+        },
+        {
+          "cache_size": 524288,
+          "policy": "lru",
+          "paper_hit_pct": 96.77,
+          "measured_hit_pct": 96.7658,
+          "difference": -0.0042
+        },
+        {
+          "cache_size": 524288,
+          "policy": "arc",
+          "paper_hit_pct": 97.3,
+          "measured_hit_pct": 97.2967,
+          "difference": -0.0033
+        }
+      ]
+    },
+    {
+      "trace": "P12",
+      "paper_table": "V",
+      "requests": 13208930,
+      "paper_requests": 13208930,
+      "unique_keys": 3153310,
+      "paper_unique_keys": 3153310,
+      "malformed_lines": 0,
+      "seconds": 394.8,
+      "rows": [
+        {
+          "cache_size": 1024,
+          "policy": "lru",
+          "paper_hit_pct": 4.09,
+          "measured_hit_pct": 4.0848,
+          "difference": -0.0052
+        },
+        {
+          "cache_size": 1024,
+          "policy": "arc",
+          "paper_hit_pct": 4.16,
+          "measured_hit_pct": 4.1614,
+          "difference": 0.0014
+        },
+        {
+          "cache_size": 2048,
+          "policy": "lru",
+          "paper_hit_pct": 4.84,
+          "measured_hit_pct": 4.8312,
+          "difference": -0.0088
+        },
+        {
+          "cache_size": 2048,
+          "policy": "arc",
+          "paper_hit_pct": 4.89,
+          "measured_hit_pct": 4.8805,
+          "difference": -0.0095
+        },
+        {
+          "cache_size": 4096,
+          "policy": "lru",
+          "paper_hit_pct": 5.61,
+          "measured_hit_pct": 5.6116,
+          "difference": 0.0016
+        },
+        {
+          "cache_size": 4096,
+          "policy": "arc",
+          "paper_hit_pct": 5.76,
+          "measured_hit_pct": 5.7558,
+          "difference": -0.0042
+        },
+        {
+          "cache_size": 8192,
+          "policy": "lru",
+          "paper_hit_pct": 6.22,
+          "measured_hit_pct": 6.2212,
+          "difference": 0.0012
+        },
+        {
+          "cache_size": 8192,
+          "policy": "arc",
+          "paper_hit_pct": 7.14,
+          "measured_hit_pct": 7.146,
+          "difference": 0.006
+        },
+        {
+          "cache_size": 16384,
+          "policy": "lru",
+          "paper_hit_pct": 7.09,
+          "measured_hit_pct": 7.0918,
+          "difference": 0.0018
+        },
+        {
+          "cache_size": 16384,
+          "policy": "arc",
+          "paper_hit_pct": 10.12,
+          "measured_hit_pct": 10.1067,
+          "difference": -0.0133
+        },
+        {
+          "cache_size": 32768,
+          "policy": "lru",
+          "paper_hit_pct": 8.93,
+          "measured_hit_pct": 8.9263,
+          "difference": -0.0037
+        },
+        {
+          "cache_size": 32768,
+          "policy": "arc",
+          "paper_hit_pct": 15.94,
+          "measured_hit_pct": 15.9334,
+          "difference": -0.0066
+        },
+        {
+          "cache_size": 65536,
+          "policy": "lru",
+          "paper_hit_pct": 14.43,
+          "measured_hit_pct": 14.431,
+          "difference": 0.001
+        },
+        {
+          "cache_size": 65536,
+          "policy": "arc",
+          "paper_hit_pct": 26.09,
+          "measured_hit_pct": 26.0925,
+          "difference": 0.0025
+        },
+        {
+          "cache_size": 131072,
+          "policy": "lru",
+          "paper_hit_pct": 29.21,
+          "measured_hit_pct": 29.2152,
+          "difference": 0.0052
+        },
+        {
+          "cache_size": 131072,
+          "policy": "arc",
+          "paper_hit_pct": 38.68,
+          "measured_hit_pct": 38.6742,
+          "difference": -0.0058
+        },
+        {
+          "cache_size": 262144,
+          "policy": "lru",
+          "paper_hit_pct": 49.11,
+          "measured_hit_pct": 49.1145,
+          "difference": 0.0045
+        },
+        {
+          "cache_size": 262144,
+          "policy": "arc",
+          "paper_hit_pct": 53.47,
+          "measured_hit_pct": 53.4666,
+          "difference": -0.0034
+        },
+        {
+          "cache_size": 524288,
+          "policy": "lru",
+          "paper_hit_pct": 60.91,
+          "measured_hit_pct": 60.9147,
+          "difference": 0.0047
+        },
+        {
+          "cache_size": 524288,
+          "policy": "arc",
+          "paper_hit_pct": 63.56,
+          "measured_hit_pct": 63.5631,
+          "difference": 0.0031
+        }
+      ]
+    },
+    {
+      "trace": "P3",
+      "paper_table": "VIII",
+      "requests": 3912296,
+      "paper_requests": 3912296,
+      "unique_keys": 762543,
+      "paper_unique_keys": 762543,
+      "malformed_lines": 0,
+      "seconds": 25.5,
+      "rows": [
+        {
+          "cache_size": 32768,
+          "policy": "lru",
+          "paper_hit_pct": 3.57,
+          "measured_hit_pct": 3.5653,
+          "difference": -0.0047
+        },
+        {
+          "cache_size": 32768,
+          "policy": "arc",
+          "paper_hit_pct": 17.12,
+          "measured_hit_pct": 17.1129,
+          "difference": -0.0071
+        }
+      ]
+    },
+    {
+      "trace": "P6",
+      "paper_table": "VIII",
+      "requests": 12672123,
+      "paper_requests": 12672123,
+      "unique_keys": 773770,
+      "paper_unique_keys": 773770,
+      "malformed_lines": 0,
+      "seconds": 74.7,
+      "rows": [
+        {
+          "cache_size": 32768,
+          "policy": "lru",
+          "paper_hit_pct": 4.24,
+          "measured_hit_pct": 4.2404,
+          "difference": 0.0004
+        },
+        {
+          "cache_size": 32768,
+          "policy": "arc",
+          "paper_hit_pct": 23.84,
+          "measured_hit_pct": 23.8468,
+          "difference": 0.0068
+        }
+      ]
+    },
+    {
+      "trace": "S1",
+      "paper_table": "VIII",
+      "requests": 3995316,
+      "paper_requests": 3995316,
+      "unique_keys": 1309698,
+      "paper_unique_keys": 1309698,
+      "malformed_lines": 0,
+      "seconds": 26.1,
+      "rows": [
+        {
+          "cache_size": 524288,
+          "policy": "lru",
+          "paper_hit_pct": 23.71,
+          "measured_hit_pct": 23.711,
+          "difference": 0.001
+        },
+        {
+          "cache_size": 524288,
+          "policy": "arc",
+          "paper_hit_pct": 33.43,
+          "measured_hit_pct": 33.4288,
+          "difference": -0.0012
+        }
+      ]
+    },
+    {
+      "trace": "DS1",
+      "paper_table": "VIII",
+      "requests": 43704979,
+      "paper_requests": 43704979,
+      "unique_keys": 10516352,
+      "paper_unique_keys": 10516352,
+      "malformed_lines": 0,
+      "seconds": 569.7,
+      "rows": [
+        {
+          "cache_size": 2097152,
+          "policy": "lru",
+          "paper_hit_pct": 11.65,
+          "measured_hit_pct": 11.6502,
+          "difference": 0.0002
+        },
+        {
+          "cache_size": 2097152,
+          "policy": "arc",
+          "paper_hit_pct": 22.52,
+          "measured_hit_pct": 22.528,
+          "difference": 0.008
+        }
+      ]
+    }
+  ]
+}
