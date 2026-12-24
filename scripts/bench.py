@@ -5,6 +5,12 @@
 The trace is loaded into a list first, so only the policies are timed, not
 file parsing. Each policy runs ``--repeat`` times and the fastest run counts
 (the usual way to reduce noise from other programs).
+
+Two clocks are recorded for every run. ``requests_per_second`` uses wall-clock
+time. ``requests_per_cpu_second`` uses the CPU time this process actually got
+(``time.process_time``); when other programs are competing for the cores the
+wall-clock figure drops but the CPU-time figure mostly does not, so compare
+the two (and the recorded load average) before trusting either.
 """
 
 from __future__ import annotations
@@ -45,28 +51,43 @@ def main() -> int:
     next_use = compute_next_use(keys)
     rows = []
     for name in POLICY_NAMES:
-        best = float("inf")
+        best = best_cpu = float("inf")
         misses = 0
         for _ in range(args.repeat):
             kwargs = {"next_use": next_use} if name == "opt" else {}
             policy = make_policy(name, args.size, **kwargs)
+            c0 = time.process_time()
             t0 = time.perf_counter()
             misses, _ = _replay(policy, keys, None)
             best = min(best, time.perf_counter() - t0)
+            best_cpu = min(best_cpu, time.process_time() - c0)
         rows.append(
             {
                 "policy": name,
                 "miss_ratio": round(misses / n, 6),
                 "seconds": round(best, 4),
                 "requests_per_second": round(n / best),
+                "cpu_seconds": round(best_cpu, 4),
+                "requests_per_cpu_second": round(n / best_cpu),
             }
         )
-        print(f"{name:9s} miss {100 * misses / n:6.2f}%  {n / best:>12,.0f} req/s", flush=True)
-    t0 = time.perf_counter()
-    StackDistanceCounter().feed(keys)
-    mattson = time.perf_counter() - t0
-    print(f"{'mattson':9s} (all LRU sizes)  {n / mattson:>10,.0f} req/s")
-    print(f"{'parsing':9s} (file to keys)   {n / parse_seconds:>10,.0f} req/s")
+        print(
+            f"{name:9s} miss {100 * misses / n:6.2f}%  {n / best:>12,.0f} req/s wall"
+            f"  {n / best_cpu:>12,.0f} req/s cpu",
+            flush=True,
+        )
+    mattson = mattson_cpu = float("inf")
+    for _ in range(args.repeat):
+        c0 = time.process_time()
+        t0 = time.perf_counter()
+        StackDistanceCounter().feed(keys)
+        mattson = min(mattson, time.perf_counter() - t0)
+        mattson_cpu = min(mattson_cpu, time.process_time() - c0)
+    print(
+        f"{'mattson':9s} (all LRU sizes) {n / mattson:>10,.0f} wall {n / mattson_cpu:>10,.0f} cpu"
+    )
+    print(f"{'parsing':9s} (file to keys)  {n / parse_seconds:>10,.0f} req/s wall")
+    load = os.getloadavg()[0] if hasattr(os, "getloadavg") else None
     payload = {
         "date": time.strftime("%Y-%m-%d"),
         "python": platform.python_version(),
@@ -76,7 +97,10 @@ def main() -> int:
         "cache_size": args.size,
         "repeat": args.repeat,
         "policies": rows,
+        "load_average_1min": None if load is None else round(load, 1),
+        "cpu_count": os.cpu_count(),
         "mattson_requests_per_second": round(n / mattson),
+        "mattson_requests_per_cpu_second": round(n / mattson_cpu),
         "parse_requests_per_second": round(n / parse_seconds),
     }
     if args.out:
