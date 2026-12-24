@@ -110,7 +110,9 @@ cachesim run requests.csv --key-col url --size-col bytes --html report.html
 ```
 
 Get the full traces used below (about 80 MB of downloads; they are not in the
-repository):
+repository). The ARC files are Zstandard-compressed, so this step needs the
+`zstd` command or `pip install zstandard`; without either the script keeps
+the `.zst` files and tells you what to run:
 
 ```bash
 python scripts/fetch_traces.py --dest traces OLTP P3 P6 P8 P12 S1 DS1 twitter52 cloudphysics
