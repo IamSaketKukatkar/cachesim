@@ -1,0 +1,4 @@
+tests/fixtures/* -text
+examples/*.gz binary
+*.gz binary
+*.bin binary

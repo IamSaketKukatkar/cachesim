@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cachesim"
+version = "0.1.0"
+description = "Cache eviction policies (LRU, ARC, LIRS, SIEVE, S3-FIFO, W-TinyLFU, ...) written from their papers, with a trace simulator that compares them on real production traces."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Saket Kukatkar" }]
+keywords = ["cache", "eviction", "lru", "arc", "sieve", "s3-fifo", "tinylfu", "simulator", "miss-ratio-curve"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: System :: Benchmark",
+    "Topic :: Software Development :: Libraries",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+cachesim = "cachesim.cli:main"
+
+[tool.setuptools]
+packages = ["cachesim", "cachesim.policies"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
