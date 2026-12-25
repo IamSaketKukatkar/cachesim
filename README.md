@@ -594,7 +594,7 @@ catch, every trace format with CRLF line endings, a BOM, emoji keys, lines
 longer than the limit, truncated gzip, Zstandard, missing files and
 permission errors, the real cache with TTLs and eight threads, HTML escaping
 with a hostile file name, and every invalid command-line value. The CI
-workflow is set up to run them on Linux, macOS and Windows with Python 3.11,
+workflow is set up to run them on Linux and Windows with Python 3.11,
 3.12 and 3.13, followed by `cachesim selfcheck --traces 2000`. I ran them
 locally on macOS with Python 3.11, 3.12 and 3.13; the repository has not been
 pushed yet, so the Windows and Linux jobs have not run.
